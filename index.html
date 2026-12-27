@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Secret World of Love — Ripa</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;color:#fff;font-family:Georgia,serif;text-align:center;
+ background:radial-gradient(ellipse at top,#51236d,#160d2e 60%,#080817);
+ min-height:100vh;overflow-x:hidden
+}
+body:before{
+ content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;
+ background-image:radial-gradient(2px 2px at 20% 30%,white,transparent),
+ radial-gradient(2px 2px at 70% 60%,#ffd5f3,transparent),
+ radial-gradient(1px 1px at 40% 80%,white,transparent);
+ background-size:180px 180px
+}
+header{padding:25px 12px 5px}
+h1{font-size:clamp(27px,7vw,48px);color:#ffe0f5;text-shadow:0 0 20px #ff55c8}
+.subtitle{color:#f4c9ed;font-style:italic}
+.scene{display:none;position:relative;z-index:1;padding:28px 18px 55px;min-height:72vh}
+.scene.active{display:block;animation:appear 1s ease}
+@keyframes appear{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+h2{color:#ffd4f1;font-size:27px}
+p{line-height:1.8;color:#f7e6f4}
+button{
+ border:1px solid #ffb5e8;border-radius:30px;padding:13px 24px;
+ color:white;background:linear-gradient(135deg,#a52c87,#552c9d);
+ font-size:16px;margin:9px;box-shadow:0 0 18px #d34cb8;cursor:pointer
+}
+button:active{transform:scale(.96)}
+.portal{
+ width:190px;height:230px;margin:35px auto;border:5px solid #ffb8ec;
+ border-radius:100px 100px 20px 20px;display:grid;place-items:center;
+ font-size:75px;box-shadow:0 0 25px #ff5acb, inset 0 0 35px #e94bb5;
+ animation:glow 2s infinite alternate;cursor:pointer
+}
+@keyframes glow{to{box-shadow:0 0 55px #ff5acb,inset 0 0 45px #e94bb5}}
+.island{font-size:55px;margin:25px;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-15px)}}
+.flowers{font-size:48px;letter-spacing:12px;margin:30px 0}
+.flower{display:inline-block;cursor:pointer;transition:.3s}
+.flower:active{transform:scale(1.4)}
+#petals{min-height:45px;color:#ffc5ed}
+.letter{
+ max-width:520px;margin:25px auto;padding:25px;
+ background:linear-gradient(145deg,#fff0f7,#f8d9ec);
+ color:#6e275d;border-radius:12px;box-shadow:0 0 30px #ff9bdd;
+ display:none;text-align:left;line-height:1.9
+}
+.seal{font-size:65px;cursor:pointer;filter:drop-shadow(0 0 12px #ff5cbd)}
+.gift{
+ width:180px;height:135px;background:linear-gradient(135deg,#ff5cae,#a52b85);
+ margin:55px auto 25px;position:relative;cursor:pointer;
+ box-shadow:0 15px 30px #080016;border-radius:8px;
+ transition:1s;display:grid;place-items:center;font-size:48px
+}
+.gift:before{content:"";position:absolute;width:35px;height:100%;background:#ffe1a5}
+.gift:after{content:"";position:absolute;width:100%;height:25px;top:-15px;background:#ffc3e6;border-radius:8px}
+.gift.open{transform:rotateX(35deg) scale(1.1)}
+#teddy{display:none;width:min(80%,300px);max-height:350px;object-fit:contain;
+ margin:20px auto;border-radius:18px;box-shadow:0 0 25px #ff85d2}
+.finalheart{font-size:100px;animation:beat 1.2s infinite}
+@keyframes beat{50%{transform:scale(1.18)}}
+.music{position:fixed;right:12px;top:12px;z-index:5;font-size:13px}
+footer{position:relative;z-index:1;padding:15px;color:#cba6d7;font-size:12px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>THE SECRET WORLD OF LOVE</h1>
+<div class="subtitle">A Magical Journey Made Just for Ripa ✨</div>
+</header>
+
+<button class="music" onclick="toggleMusic()" id="musicBtn">♫ Music: OFF</button>
+
+<section class="scene active" id="s0">
+<div class="island">🌙 ✨ 🏰</div>
+<h2>একটি গোপন জগতে স্বাগতম</h2>
+<p>এই জগৎটা তৈরি হয়েছে একজন বিশেষ মানুষের জন্য।<br>
+প্রতিটি দরজার ওপারে অপেক্ষা করছে নতুন এক চমক।</p>
+<button onclick="startJourney()">Enter the Secret World ✨</button>
+</section>
+
+<section class="scene" id="s1">
+<h2>🌌 The 3D Love Universe</h2>
+<div class="island">🏝️</div>
+<div class="island">🌙 ⭐ 🦋</div>
+<p>চাঁদের আলোয় ভাসছে এক রহস্যময় জগৎ।<br>এবার প্রবেশ করো হৃদয়ের দরজা দিয়ে।</p>
+<div class="portal" onclick="next(2)">💗</div>
+<p>হৃদয়ের দরজায় স্পর্শ করো</p>
+</section>
+
+<section class="scene" id="s2">
+<h2>🌹 The Living Rose Garden</h2>
+<p>বাগানের প্রতিটি গোলাপের মাঝে লুকিয়ে আছে ছোট্ট একটি বার্তা।</p>
+<div class="flowers">
+<span class="flower" onclick="rose(this)">🌹</span>
+<span class="flower" onclick="rose(this)">🌷</span>
+<span class="flower" onclick="rose(this)">🌹</span>
+</div>
+<div id="petals">একটি ফুলে স্পর্শ করো...</div>
+<button onclick="next(3)">পরের জগতে যাও 💌</button>
+</section>
+
+<section class="scene" id="s3">
+<h2>💌 A Magical Love Letter</h2>
+<p>একটি চিঠি অপেক্ষা করছে তোমার জন্য।</p>
+<div class="seal" onclick="openLetter()">💌</div>
+<p>চিঠি খুলতে সিলটিতে স্পর্শ করো</p>
+<div class="letter" id="letter">
+<h3>প্রিয় রীপা,</h3>
+<p>তোমার জন্য এই ছোট্ট আয়োজন। কিছু মানুষ জীবনের সাধারণ মুহূর্তগুলোকে সুন্দর স্মৃতিতে পরিণত করে। তোমার জন্য রইল অনেক শুভকামনা, আনন্দ আর সুন্দর সময়ের প্রত্যাশা।</p>
+<p>জীবনের প্রতিটি দিন হোক রঙিন, প্রতিটি স্বপ্ন পূরণের পথে এগিয়ে যাক। নিজের মতো করে সুন্দর থেকো।</p>
+<p>— অনেক শুভেচ্ছা ও ভালোবাসা ❤️</p>
+</div>
+<button onclick="next(4)">আরেকটি সারপ্রাইজ 🎁</button>
+</section>
+
+<section class="scene" id="s4">
+<h2>🎁 The Mystery Gift</h2>
+<p>এই উপহারের ভেতরে কী আছে?</p>
+<div class="gift" id="gift" onclick="openGift()">🎀</div>
+<p id="giftText">গিফট বক্সে স্পর্শ করো</p>
+<img id="teddy" src="teddy-ripa.jpg" alt="Teddy surprise">
+<button onclick="next(5)">শেষ জগতে যাও 💖</button>
+</section>
+
+<section class="scene" id="s5">
+<h2>💖 The Final Love Universe</h2>
+<div class="finalheart">💗</div>
+<h2>For Ripa, With Love</h2>
+<p>এই ছোট্ট জাদুর জগৎটি তোমার জন্য।<br>
+তোমার প্রতিটি দিন হোক হাসি, আনন্দ আর সুন্দর স্মৃতিতে ভরা।</p>
+<div class="island">🌹 🧸 🌙 ✨</div>
+<p>একটি ছোট্ট উপহার, অনেকগুলো সুন্দর শুভকামনা।</p>
+<button onclick="next(0)">আবার শুরু থেকে দেখো ↻</button>
+</section>
+
+<footer>Made with ✨ for Ripa</footer>
+
+<script>
+let current=0, musicOn=false, audioCtx=null, melodyTimer=null, note=0;
+function next(n){
+ document.getElementById("s"+current).classList.remove("active");
+ current=n;
+ document.getElementById("s"+current).classList.add("active");
+}
+function startJourney(){
+ startMusic();
+ next(1);
+}
+function rose(el){
+ el.textContent="✨";
+ document.getElementById("petals").textContent=
+ ["একটি সুন্দর হাসি অনেক কিছু বদলে দিতে পারে 🌸",
+ "তোমার দিনগুলো হোক রঙিন ও আনন্দময় 💗",
+ "প্রতিটি স্বপ্নের পথে থাকুক নতুন আলো ✨"]
+ [Math.floor(Math.random()*3)];
+}
+function openLetter(){
+ document.getElementById("letter").style.display="block";
+ document.querySelector(".seal").textContent="💖";
+}
+function openGift(){
+ document.getElementById("gift").classList.add("open");
+ document.getElementById("giftText").textContent="তোমার জন্য ছোট্ট একটি টেডি সারপ্রাইজ! 🧸";
+ document.getElementById("teddy").style.display="block";
+}
+function startMusic(){
+ if(musicOn)return;
+ const AudioContext=window.AudioContext||window.webkitAudioContext;
+ if(!AudioContext)return;
+ audioCtx=new AudioContext();
+ audioCtx.resume();
+ musicOn=true;
+ document.getElementById("musicBtn").textContent="♫ Music: ON";
+ const notes=[261.63,329.63,392,329.63,293.66,349.23,440,349.23];
+ melodyTimer=setInterval(()=>{
+  const osc=audioCtx.createOscillator();
+  const gain=audioCtx.createGain();
+  osc.type="sine";
+  osc.frequency.value=notes[note%notes.length];
+  gain.gain.setValueAtTime(.0001,audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(.055,audioCtx.currentTime+.08);
+  gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+1.1);
+  osc.connect(gain);gain.connect(audioCtx.destination);
+  osc.start();osc.stop(audioCtx.currentTime+1.15);
+  note++;
+ },650);
+}
+function toggleMusic(){
+ if(!musicOn){startMusic();return}
+ clearInterval(melodyTimer);
+ musicOn=false;
+ if(audioCtx)audioCtx.suspend();
+ document.getElementById("musicBtn").textContent="♫ Music: OFF";
+}
+</script>
+</body>
+</html>
